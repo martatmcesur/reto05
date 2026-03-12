@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>¿Dónde aparqué?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+ 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <header>
+    <h1>¿Dónde aparqué?</h1>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="auth">
+      <h2>Accede a tu cuenta</h2>
+      <div class="form-row">
+        <input id="username" placeholder="Usuario" />
+        <input id="password" type="password" placeholder="Contraseña" />
+      </div>
+      <div class="button-row">
+        <button id="btn-login">Iniciar sesión</button>
+        <button id="btn-register" class="secondary">Registrarse</button>
+      </div>
+    </section>
+
+    <section class="card" id="controls">
+      <h2>Mi coche</h2>
+      <div class="button-row">
+        <button id="btn-park" class="primary">He aparcado</button>
+        <button id="btn-end" class="danger">He cogido el coche</button>
+        <button id="btn-logout" class="secondary">Cerrar sesión</button>
+      </div>
+      <div id="info" class="info-panel">
+        <div>
+          <span class="info-label">Distancia</span>
+          <span id="distance" class="info-value">-</span>
+        </div>
+        <div>
+          <span class="info-label">Tiempo aparcado</span>
+          <span id="elapsed" class="info-value">-</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="map-section">
+      <h2>Mapa</h2>
+      <div id="map"></div>
+    </section>
+
+    <section class="card" id="history">
+      <h2>Historial de aparcamientos</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registrado', reg.scope))
+          .catch(err => console.error('Error SW', err));
+      });
+    }
+  </script>
+
+
+</body>
+</html>
